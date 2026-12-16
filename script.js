@@ -54,18 +54,22 @@ document.getElementById("closeLightbox").addEventListener("click", closeLightbox
 lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeLightbox(); });
 
-// Demo RSVP: opens WhatsApp with a pre-filled message.
+// RSVP: opens WhatsApp with a pre-filled message.
 // Replace the number with the host's WhatsApp number, including country code.
 const whatsappNumber = "919674257925"; // Example: "919876543210"
 document.getElementById("rsvpForm").addEventListener("submit", event => {
   event.preventDefault();
   const name = document.getElementById("guestName").value.trim();
   const attendance = document.getElementById("attendance").value;
-  const message = `Wedding RSVP for Saurav & Payel%0AName: ${encodeURIComponent(name)}%0AAttendance: ${encodeURIComponent(attendance)}`;
   const note = document.getElementById("formNote");
+
+  const text = `Wedding RSVP for Saurav & Payel\nName: ${name}\nAttendance: ${attendance}`;
+  const message = encodeURIComponent(text);
+
   if (!whatsappNumber) {
     note.textContent = "RSVP demo: " + name + " — " + attendance + ". Add the host WhatsApp number in script.js to enable sending.";
     return;
   }
+
   window.location.href = `https://wa.me/${whatsappNumber}?text=${message}`;
-  
+});
