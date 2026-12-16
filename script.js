@@ -56,7 +56,7 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
 
 // Demo RSVP: opens WhatsApp with a pre-filled message.
 // Replace the number with the host's WhatsApp number, including country code.
-const whatsappNumber = "919674257925"; // Example: "919876543210"
+const whatsappNumber = "9674257925"; // Example: "919876543210"
 document.getElementById("rsvpForm").addEventListener("submit", event => {
   event.preventDefault();
   const name = document.getElementById("guestName").value.trim();
